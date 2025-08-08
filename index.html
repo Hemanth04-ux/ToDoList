@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All‑in‑One Demo</title>
+  <style>
+    /* Global & container styling */
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    section {
+      border: 1px solid #ddd;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    /* Form layout using flex */
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
+
+    .form-row label {
+      margin-bottom: 4px;
+    }
+
+    .form-row input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .form-row.error input {
+      border-color: #e74c3c;
+    }
+
+    .form-row small {
+      color: #e74c3c;
+      display: none;
+    }
+
+    .form-row.error small {
+      display: block;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      background: #007BFF;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* To‑Do list styling */
+    #todo-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #new-task {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      flex: 1;
+    }
+
+    #add-btn {
+      margin-top: 8px;
+    }
+
+    #tasks {
+      margin-top: 16px;
+      list-style: none;
+      padding: 0;
+    }
+
+    #tasks li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    #tasks button {
+      background: #e74c3c;
+      margin-left: 8px;
+    }
+    #tasks button:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Form Section -->
+  <section>
+    <h2>Contact Form</h2>
+    <form id="myForm" novalidate>
+      <div class="form-row" id="row-name">
+        <label for="name">Name *</label>
+        <input type="text" id="name" required>
+        <small>Please enter your name.</small>
+      </div>
+      <div class="form-row" id="row-email">
+        <label for="email">Email *</label>
+        <input type="email" id="email" required>
+        <small>Please enter a valid email.</small>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- To-Do List Section -->
+  <section id="todo-section">
+    <h2>To‑Do List</h2>
+    <input type="text" id="new-task" placeholder="New task">
+    <button id="add-btn">Add Task</button>
+    <ul id="tasks"></ul>
+  </section>
+
+  <script>
+    // Form validation logic
+    document.getElementById('myForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const nameField = document.getElementById('name');
+      const emailField = document.getElementById('email');
+
+      const nameRow = document.getElementById('row-name');
+      const emailRow = document.getElementById('row-email');
+
+      // Reset states
+      [nameRow, emailRow].forEach(row => row.classList.remove('error'));
+
+      if (!nameField.value.trim()) {
+        nameRow.classList.add('error');
+        valid = false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailField.value)) {
+        emailRow.classList.add('error');
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Form submitted successfully!');
+        nameField.value = '';
+        emailField.value = '';
+      }
+    });
+
+    // To‑do list logic
+    document.getElementById('add-btn').addEventListener('click', () => {
+      const input = document.getElementById('new-task');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+      li.textContent = text;
+
+      const delBtn = document.createElement('button');
+      delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', () => li.remove());
+
+      li.appendChild(delBtn);
+      document.getElementById('tasks').appendChild(li);
+
+      input.value = '';
+    });
+  </script>
+
+</body>
+</html>
